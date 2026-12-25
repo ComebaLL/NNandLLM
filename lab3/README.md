@@ -18,3 +18,10 @@
 | FLOPs визуального энкодера | ~17.5 GFLOPs на одно изображение при 224×224 | [OpenAI — CLIP](https://openai.com/index/clip/), [Hugging Face — openai/clip-vit-base-patch16](https://huggingface.co/openai/clip-vit-base-patch16) |
 | Размерность эмбеддинга | 512 | [Hugging Face — openai/clip-vit-base-patch16](https://huggingface.co/openai/clip-vit-base-patch16), [OpenAI — CLIP](https://openai.com/index/clip/) |
 | Скорость | Зависит от GPU и реализации; это энкодер эмбеддингов, а не детектор с фиксированным «FPS» | [Hugging Face — openai/clip-vit-base-patch16](https://huggingface.co/openai/clip-vit-base-patch16) |
+
+
+# Отчет
+
+Для детекция была использована дообученая модель YOLOv12s. дообучение модели заняло около 2 часов. Объекты на изображении в нестандартном виде съемки от того, что было в обучающей модель определяет, но рисует слишком большие рамки, при уминьшении порога уверенности становиться множество рамок, которые не обхеденяются. Доля уверености в пределах от 0.3 - 0,52.
+
+Для распознования дефектов была использована предобученая модель CLIP, дополнительно не дообучалась, дефекты тоже распознает с хорошей долей вероятности {40% - crack, 60 - pathole}.
